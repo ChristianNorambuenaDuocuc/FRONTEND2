@@ -1,0 +1,16 @@
+
+import '@testing-library/jest-dom'
+import { cleanup } from '@testing-library/react'
+import { setupServer } from 'msw/node'
+import { handlers } from '../mocks/handlers'
+
+export const server = setupServer(...handlers)
+
+beforeAll(() => server.listen())
+
+afterEach(() => {
+    cleanup()
+    server.resetHandlers()
+})
+
+afterAll(() => server.close())
